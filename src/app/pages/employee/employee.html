@@ -1,0 +1,145 @@
+<div class="container-fluid p-4">
+    <div class="row">
+        <div class="col-7">
+            <div class="card">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fa fa-users"></i> Employee List</h5>
+                    <button class="btn btn-sm btn-light">
+                        <i class="fa fa-refresh"></i> Refresh
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (item of employeeList; track $index) {
+                                    <tr>
+                                        <td>{{$index}}</td>
+                                        <td>{{item.empName}}</td>
+                                        <td>{{item.email}}</td>
+                                        <td>{{item.deptName}}</td>
+                                        <td>{{item.contactNo}}</td>
+                                        <td>
+                                            <button (click)="onEdit(item)" class="btn btn-sm btn-warning" title="Edit">
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <button (click)="onDeleteEmployee(item.empId)" class="btn btn-sm btn-danger" title="Delete">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Form Section -->
+        <div class="col-5">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fa fa-user-plus"></i> Add Employee</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="empName" class="form-label">Name <span class="text-danger">*</span></label>
+                            <input type="text" [(ngModel)]="employeeObj.empName" name="empName" class="form-control"
+                                id="empName" placeholder="Enter Employee Name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="empEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" [(ngModel)]="employeeObj.email" name="email" class="form-control"
+                                id="empEmail" placeholder="Enter Email Address">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="empPhone" class="form-label">Phone</label>
+                            <input type="tel" [(ngModel)]="employeeObj.contactNo" name="contactNo" class="form-control"
+                                id="empPhone" placeholder="Enter Phone Number">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="empDept" class="form-label">Department <span
+                                    class="text-danger">*</span></label>
+                            <select class="form-select" id="empDept">
+                                <option selected disabled>Select Department</option>
+                                <option>IT</option>
+                                <option>HR</option>
+                                <option>Finance</option>
+                                <option>Sales</option>
+                                <option>Marketing</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="empDeptName" class="form-label">Department Name</label>
+                            <input type="text" [(ngModel)]="employeeObj.deptName" name="deptName" class="form-control"
+                                id="empDeptName" placeholder="Enter Department Name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="empPosition" class="form-label">Position</label>
+                            <input type="text" [(ngModel)]="employeeObj.designation" name="designation"
+                                class="form-control" id="empPosition" placeholder="Enter Position">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="empJoinDate" class="form-label">Join Date</label>
+                            <input type="date" [(ngModel)]="employeeObj.createdDate" name="createdDate"
+                                class="form-control" id="empJoinDate">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="userName" class="form-label">UserName <span class="text-danger">*</span></label>
+                            <input type="text" [(ngModel)]="employeeObj.userName" name="userName" class="form-control"
+                                id="userName" placeholder="Enter User Name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                            <input type="password" [(ngModel)]="employeeObj.password" name="password"
+                                class="form-control" id="password" placeholder="Enter Password">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                            <select class="form-select" id="role" [(ngModel)]="employeeObj.role" name="role">
+                                <option value="">Select Role</option>
+                                <option value="Employee">Employee</option>
+                                <option value="Hr">Hr</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 d-flex">
+                            <div>
+                                @if (employeeObj.empId == 0) {
+                                    <button type="submit" class="btn btn-success" (click)="onSaveEmployee()">
+                                        <i class="fa fa-save"></i> Save</button>
+                                } @else {
+                                    <button type="submit" class="btn btn-warning" (click)="onUpdateEmployee()">
+                                        <i class="fa fa-edit"></i> Update
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fa fa-times"></i> Reset
+                            </button>
+                        }
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

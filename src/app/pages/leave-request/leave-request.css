@@ -1,0 +1,13 @@
+/* Minor spacing tweaks for leave-request page */
+.card-header.bg-warning {
+	color: #000;
+}
+
+.card-body table td {
+	vertical-align: middle;
+}
+
+.form-label {
+	font-size: 0.85rem;
+}
+
